@@ -38,6 +38,8 @@ def main(argv):
     assert EXCUSE.strip(), "excuse must not be only whitespace"
     assert "\n" not in EXCUSE, "excuse must be a single line"
     assert EXCUSE == EXCUSE.strip(), "excuse has leading/trailing whitespace"
+    # The brief bans links and lists: keep the line plain spoken English.
+    assert "http" not in EXCUSE and "www." not in EXCUSE, "no links allowed"
 
     path = output_path(argv)
     parent = os.path.dirname(path)
